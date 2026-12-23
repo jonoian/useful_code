@@ -1,0 +1,6 @@
+// Check feature is not orphaned - Hide other fields
+if (IsEmpty($feature.parent_global_id)) {
+  return false
+} else {
+  return true
+}
