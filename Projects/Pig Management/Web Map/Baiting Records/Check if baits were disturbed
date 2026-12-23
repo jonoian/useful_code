@@ -1,0 +1,6 @@
+var bait_status = $feature.baits_disturbed
+if (bait_status == "Yes") {
+  return true
+} else {
+  return false
+}
