@@ -1,0 +1,21 @@
+/*
+The below function pulls the parent feature and returns the value for a specified field.
+*/
+
+function pull_relationship_value (relationship_name, field_name) {
+  var inspection_area = FeatureSetByRelationshipName(
+    $feature,
+    relationship_name, 
+    [field_name],
+    false
+  );
+  var parentRecord = First(inspection_area);
+  if (IsEmpty(parentRecord)) {
+    return null;
+  }
+  return parentRecord[field_name];
+}
+
+
+// Actually running the function. Here we have supplied the relationship name and the field containing the location_name value
+pull_relationship_value("inspection_area", "location_name");
