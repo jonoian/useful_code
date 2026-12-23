@@ -1,0 +1,29 @@
+var output_value;
+var text_colour = 'rgb(0, 0, 0)';
+var bold_format = false;
+if (IsEmpty($feature.inspection_date_max)) {
+  output_value = "Never Inspected";
+  bold_format = true;
+  text_colour = 'rgb(255,0,0)';
+} else {
+  output_value = $feature.inspection_date_max;
+  var date_difference = DateDiff(Now(), output_value, "Months");
+  if (date_difference > 3) {
+    bold_format = true;
+    text_colour = 'rgb(255,0,0)';
+  }
+}
+
+return {
+  value: output_value,
+  text: {
+    // size: 14,
+     color: text_colour,
+    // highlightColor: 'rgb(255, 255, 0)',
+     bold: bold_format,
+    // italic: false,
+    // underline: false,
+    // strike: false
+  },
+};
+  
