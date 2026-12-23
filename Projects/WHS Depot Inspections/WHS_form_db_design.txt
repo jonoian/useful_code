@@ -1,0 +1,148 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table inspection_area {
+  GlobalID GUID [primary key]
+  location_name text [not null, note: "What is this location called?"]
+  location_type text [not null, note: "How would you best describe this location?"]
+  lab_equipment text [not null, note: "Does the location contain labratory equipment?"]
+  electronics text [not null, note: "Does the location contain portable/fixed electronics?"]
+  emergency_evacuation_plan text [not null, note: "Does the location covered by an emergency evacuation plan?"]
+  stock_and_materials text [not null, note: "Is the location used to store stock and materials?"]
+  tools_equipment_and_plant text [not null, note: "Is the location used to store tools, equipment, and plant?"]
+  manual_handling text [not null, note: "Are manual handling tasks routinely performed in this area?"]
+  fire_protection text [not null, note: "Does the location have fire protection equipment listed on the evacuation diagram?"]
+  first_aid text [not null, note: "Does the location have first aid equipment (including AEDs) listed on the evacuation diagram?"]
+  gym text [not null, note: "Does the location contain gym equipment?"]
+  hazardous_substances text [not null, note: "Does the location contain hazardous substances?"]
+  eyewash_shower text [not null, note: "Does the location require emergency shower or eyewash facilities?"]
+  fall_protection text [not null, note: "Is there a risk of fall injury from a height at this location?"]
+  safety_signage text [not null, note: "Does this location require safety signage?"]
+  whs_information text [not null, note: "Does this location require WHS information to be displayed?"]
+  security_access text [not null, note: "Is this area have security requirements or is access controlled via doors and gates?"]
+  temperature text [not null, note: "Does this area contain enclosed workspaces that rely on mechanical ventilation or temperature control systems?"]
+  traffic_control text [not null, note: "Are vehicles or mobile plant stored or operated in this area?"]
+  drainage text [not null, note: "Does this area contain drains, wash-down areas, or stormwater infrastructure?"]
+}
+
+Table corrective_actions_register {
+  parent_global_id GUID [primary key]
+  date_identified date
+  identified_by text [note: "Who identified the issue?"]
+  issue_description text [note: "What issue has been identified?"]
+  risk_criticality text [note: "How critical is the issue? No risk / Some risk / Major risk"]
+  action_required text [note: "What needs to be done to fix the issue?"]
+  due_date date [note: "What is the due date for having the issue fixed?"]
+  current_status text [note: "What is the current status of the issue? New / In progress / Closed"]
+  completion_date date [note: "When was the issue fixed?"]
+  completed_by text [note: "Who fixed the issue?"]
+  verified_by text [note: "Who verified that the issue was no longer present?"]
+  verification_date date [note: "When was it verified that the issue was no longer present?"]
+  comments text [note: "Is there anything else to record about the issue or the action taken to fix the issue?"]
+}
+
+Table inspection_record {
+  parent_global_id GUID [primary key]
+  inspection_date date [note: "When is the inspection taking place?"]
+  recorded_by text [note: "Who is undertaking this inspection?"]
+  lab_equipment text [note: "Is laboratory-specific equipment maintained and safe?"]
+  electrical text [note: "Are electrical installations, appliances and equipment safe, maintained, and testing/tagging current where required?"]
+  emergency_plans text [note: "Are emergency and evacuation information, plans, and assembly point details displayed and current?"]
+  evacuation_routes text [note: "Are emergency exits, evacuation routes, and assembly areas clearly identified and unobstructed?"]
+  materials_and_equipment text [note: "Are materials, stock, and equipment stored safely and organised to minimise manual handling risks?"]
+  tools_and_plant text [note: "Are tools, equipment, and plant stored correctly, maintained, and safe to operate, with required guarding, safety devices, interlocks, and emergency stops fitted, functional, and not bypassed?"]
+  tool_plant_maintenance text [note: "Are tools and plant equipment maintenance records current and available where required?"]
+  mechanical_aids text [note: "Are mechanical aids available, maintained, and used where required to minimise manual handling risks  (i.e. trolleys and ladders)?"]
+  fire_protection_equipment text [note: "Is fire protection equipment shown on the evacuation diagram present, accessible, and within maintenance/testing requirements?"]
+  fire_equipment_dates1_to_5 text [note: "When was the fire protection equipment last maintained?"]
+  first_aid text [note: "Is the first aid and/or AED equipment shown on the evacuation diagram present, accessible, and within maintenance/testing requirements?"]
+  first_aid_dates_1_to_5 text [note: "When was the first aid kit(s) and/or AED(s) last serviced?"]
+  gym text [note: "Is the gym equipment inspected and safe for use?"]
+  hazardous_substances text [note: "Are hazardous substances stored, labelled, and managed in accordance with requirements?"]
+  leaks_and_spills text [note: "Are there signs of leaks/spills and are spill control measures available and effective?"]
+  ppe_equipment text [note: "Is required PPE available?"]
+  eye_wash_shower text [note: "Is required PPE and emergency washing/eye wash equipment available, serviceable, and accessible?"]
+  eye_wash_dates_1_to_3 text [note: "When were the emergency showers/eyewashes last flow tested?"]
+  cleanliness text [note: "Is the area maintained in a clean, orderly, and hygienic condition?"]
+  lighting text [note: "Is lighting operational (if relevant) and adequate for safe use of the area?"]
+  fall_protection text [note: "Is fall protection installed and compliant?"]
+  safety_signage text [note: "Is required safety, warning, and operational signage present, visible, and current?"]
+  whs_information text [note: "Are required WHS information, contact details, inspections, and records current and displayed where required?"]
+  whs_contacts text [note: "Are emergency warden and first aid officer details current and displayed where required?"]
+  access text [note: "Is access/egress clear and free from obstructions, trip hazards, rubbish, and safety hazards?"]
+  security text [note: "Are security requirements, controlled access measures, doors, and gates adequately maintained and functional?"]
+  visitors text [note: "Are contractor and visitor sign-in, induction, and supervision requirements being followed?"]
+  temperature text [note: "Are temperature control and ventilation systems operating effectively?"]
+  vehicle text [note: "Have vehicle inspections/checklists been completed?"]
+  drainage text [note: "Are drains clear and functioning correctly?"]
+  traffic_management text [note: "Is vehicle and mobile plant traffic managed safely, and are pedestrian movements adequately segregated and protected (where applicable)?"]
+  evacuation_drills text [note: "Have emergency drills been conducted within the required period?"]
+  evacuation_drill_date text [note: "When was the last emergency evacuation drill?"]
+  issues text [note: "Have issues identified during previous inspections been rectified or are they progressing according to agreed actions?"]
+  risk_and_sops text [note: "Are current risk assessments, SOPs/SWMS, and safe work procedures available and being followed where required?"]
+  whs_roles text [note: "WHS roles are filled, including HSRs, FAO and Emergency Control Organisation (fire warden) roles"]
+  comments text [note: "Do you have any other comments about the inspection?"]
+}
+
+Ref inspections: inspection_area.GlobalID ?> inspection_record.parent_global_id // many-to-one
+Ref corrective_actions: inspection_area.GlobalID ?> corrective_actions_register.parent_global_id // many-to-one
+
+
+
+Ref: "inspection_area"."electronics" ?<> "inspection_record"."electrical"
+
+Ref: "inspection_area"."lab_equipment" ?<> "inspection_record"."lab_equipment"
+
+Ref: "inspection_area"."emergency_evacuation_plan" ?<> "inspection_record"."emergency_plans"
+
+
+
+Ref: "inspection_area"."emergency_evacuation_plan" ?<> "inspection_record"."evacuation_routes"
+
+Ref: "inspection_area"."stock_and_materials" ?<> "inspection_record"."materials_and_equipment"
+
+Ref: "inspection_area"."tools_equipment_and_plant" ?<> "inspection_record"."tools_and_plant"
+
+Ref: "inspection_area"."tools_equipment_and_plant" ?<> "inspection_record"."tool_plant_maintenance"
+
+Ref: "inspection_area"."manual_handling" ?<> "inspection_record"."mechanical_aids"
+
+Ref: "inspection_area"."fire_protection" ?<> "inspection_record"."fire_protection_equipment"
+
+Ref: "inspection_area"."fire_protection" ?<> "inspection_record"."fire_equipment_dates1_to_5"
+
+Ref: "inspection_area"."first_aid" ?<> "inspection_record"."first_aid"
+
+Ref: "inspection_area"."first_aid" ?<> "inspection_record"."first_aid_dates_1_to_5"
+
+Ref: "inspection_area"."gym" ?<> "inspection_record"."gym"
+
+Ref: "inspection_area"."hazardous_substances" ?<> "inspection_record"."hazardous_substances"
+
+Ref: "inspection_area"."eyewash_shower" ?<> "inspection_record"."eye_wash_shower"
+
+Ref: "inspection_area"."eyewash_shower" ?<> "inspection_record"."eye_wash_dates_1_to_3"
+
+Ref: "inspection_area"."hazardous_substances" ?<> "inspection_record"."leaks_and_spills"
+
+Ref: "inspection_area"."hazardous_substances" ?<> "inspection_record"."ppe_equipment"
+
+Ref: "inspection_area"."fall_protection" ?<> "inspection_record"."fall_protection"
+
+Ref: "inspection_area"."safety_signage" ?<> "inspection_record"."safety_signage"
+
+Ref: "inspection_area"."whs_information" ?<> "inspection_record"."whs_information"
+
+Ref: "inspection_area"."security_access" ?<> "inspection_record"."access"
+
+Ref: "inspection_area"."whs_information" ?<> "inspection_record"."whs_contacts"
+
+Ref: "inspection_area"."security_access" ?<> "inspection_record"."security"
+
+Ref: "inspection_area"."temperature" ?<> "inspection_record"."temperature"
+
+Ref: "inspection_area"."traffic_control" ?<> "inspection_record"."vehicle"
+
+Ref: "inspection_area"."traffic_control" ?<> "inspection_record"."traffic_management"
+
+Ref: "inspection_area"."drainage" ?<> "inspection_record"."drainage"
