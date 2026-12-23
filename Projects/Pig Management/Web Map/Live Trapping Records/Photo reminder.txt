@@ -1,0 +1,7 @@
+var pig_count = $feature.pigs_captured
+
+if (pig_count > 0) {
+  return true
+} else {
+  return false
+}
