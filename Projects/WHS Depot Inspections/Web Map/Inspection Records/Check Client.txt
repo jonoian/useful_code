@@ -1,0 +1,26 @@
+/*
+This function allows the user to check the client that the user is editing a feature in so that
+different functionality can be programmed between Field Maps and Map Viewer.
+
+To use this function, the feature you are editing must contain a field that stores a GlobalID value
+managed by the database and not by the user.
+*/
+function check_client(GUID_field) {
+  if (Count($layer) == 0) {
+    return "Error: No features yet defined. Cannot check client.";
+  }
+  var feature_GUID = First($layer)[GUID_field];
+  if (feature_GUID == Upper(feature_GUID)) {
+    return "Field Maps";
+  }
+  return "Map Viewer";
+}
+
+//Find if user is using Field Maps or Map Viewer to edit the feature.
+var client = check_client("GlobalID");
+
+if (client == "Field Maps") {
+  return true;
+} else {
+  return false;
+}
