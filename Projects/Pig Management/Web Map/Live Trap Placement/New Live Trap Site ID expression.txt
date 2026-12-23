@@ -1,0 +1,30 @@
+var edit_context = $editcontext.editType
+
+if (edit_context == "INSERT") {
+
+  // Calculate new site ID for live traps
+  var new_site_id = $feature.parent_site_id + "_LT_";
+  var parts_number;
+  var feature_table = FeatureSetByName($map, "Live Trap Placement", ["site_id"], false);
+
+  var SQL_filter_expression = "site_id LIKE '" + new_site_id +"%'";
+  var filtered_table = Filter(feature_table, SQL_filter_expression);
+
+  var filtered_table_count = Count(filtered_table);
+
+  if (filtered_table_count > 0) {
+    var ordered_table = OrderBy(filtered_table, "site_id DESC");
+    var first_record = First(ordered_table);
+    var parts = Split(first_record.site_id, "_LT_");
+    parts_number = Number(parts[1]);
+    parts_number++
+  } else {
+    parts_number = 1;
+  }
+
+  new_site_id = new_site_id + Text(parts_number, "00");
+  return new_site_id;
+
+} else {
+  return $feature.site_id
+}
