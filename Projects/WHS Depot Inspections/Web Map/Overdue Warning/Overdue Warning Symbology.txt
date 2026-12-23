@@ -1,0 +1,18 @@
+var current_date = Now();
+var last_inspection_date = $feature.inspection_date_max;
+
+if (last_inspection_date == null) {
+  return "Overdue";
+}
+
+var date_difference = DateDiff(current_date, last_inspection_date, "Months")
+Console(date_difference);
+if (date_difference > 3) {
+  return "Overdue";
+}
+
+if (date_difference > 2.75) {
+  return "Due Soon";
+}
+
+return "Compliant";
