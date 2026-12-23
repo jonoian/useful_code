@@ -1,0 +1,41 @@
+function attribute_table(input_feature, excluded_fields) {
+	// Define variables
+	var output_text = "";
+	var table_data = "";
+	var field_value;
+
+	// Loop through each field
+	for (var fieldInfo of Schema($feature).fields) {
+		// Pull field info
+		var fieldName = fieldInfo.name;
+		// Check if the field is one of the excluded fields or if the field value is empty
+		if (!Includes(excluded_fields, fieldName) && !IsEmpty(input_feature[fieldName])) {
+			// Assign the field value to a variable
+			field_value = input_feature[fieldName]
+			
+			// Format value if the field is a date
+			if (fieldInfo.type == "esriFieldTypeDate") {
+				field_value = Text(field_value, 'D/M/Y')
+			}
+
+			// Append field alias and value into table_data variable
+			table_data += `<tr><td>${fieldInfo.alias}</td><td>${field_value}</td></tr>`;
+		}
+	}
+	
+	// Check if any records have been added to the table_data variable
+	if (Count(table_data)>0) {
+		output_text += `<table width="100%" border="1" cellpadding="5" cellspacing="0"><tr><th width="50%"><b>Inspection Question</b></th><th width="50%"><b>Response</b></th></tr>${table_data}</table>`;
+	}
+	
+	// Return either blank or the HTML formatting
+	return output_text;
+}
+
+
+var HTML_text = attribute_table($feature, ["parent_global_id", "OBJECTID", "GlobalID", "CreationDate", "Creator", "EditDate", "Editor"]);
+
+return {
+	type : 'text', 
+	text : HTML_text 
+}
