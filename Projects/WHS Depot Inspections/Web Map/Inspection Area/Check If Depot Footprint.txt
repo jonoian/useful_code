@@ -1,0 +1,5 @@
+if ($feature.location_type == "Depot Footprint" || $feature.location_type == null) {
+  return false
+} else {
+  return true
+}
