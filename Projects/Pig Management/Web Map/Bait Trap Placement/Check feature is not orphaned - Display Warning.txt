@@ -1,0 +1,5 @@
+if (IsEmpty($feature.parent_global_id)) {
+  return true
+} else {
+  return false
+}
