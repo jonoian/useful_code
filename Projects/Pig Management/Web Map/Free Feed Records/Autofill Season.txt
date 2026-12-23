@@ -1,0 +1,16 @@
+// Autofill season
+var date = $feature.event_date
+var month = ISOMonth(date)
+var year = ISOYear(date)
+var temp_year
+var output_season
+
+if (month > 6) {
+  temp_year = year+1
+  output_season = year+"/"+Right(temp_year, 2)
+} else {
+  temp_year = year-1
+  output_season = temp_year+"/"+Right(year, 2)
+}
+
+return output_season
