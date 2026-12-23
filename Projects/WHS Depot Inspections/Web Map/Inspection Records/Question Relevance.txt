@@ -1,0 +1,27 @@
+/*
+The below function checks the parent feature for a value of yes or no. If 'Yes' the function will return true
+making the question visible. If 'No' the function will hide the question from the user.
+*/
+
+function check_question (relationship_name, field_name) {
+  var inspection_area = FeatureSetByRelationshipName(
+    $feature,
+    relationship_name, 
+    [field_name],
+    false
+  );
+  var parentRecord = First(inspection_area);
+  if (IsEmpty(parentRecord)) {
+    return false;
+  }
+  var field_value = parentRecord[field_name];
+
+  if (field_value == "Yes") {
+    return true;
+  }
+  return false;
+}
+
+
+// Actually running the function. Here we have supplied the relationship name and the field we want to check
+check_question("inspection_area", "field_name");
