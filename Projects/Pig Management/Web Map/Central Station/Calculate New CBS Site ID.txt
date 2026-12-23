@@ -1,0 +1,37 @@
+var edit_context = $editcontext.editType
+
+if (edit_context == "INSERT") {
+  var parent_site_id = $feature.parent_site_id;
+  var season = $feature.season;
+  var site_number;
+
+  // Get all records from the layer
+  var feature_table = FeatureSetByName(
+      $map,
+      "Central Station",
+      ["site_id", "parent_site_id", "season"],
+      false
+  );
+
+  var sql_filter_expression = "site_id LIKE '" + parent_site_id +"%'";
+  var filtered_table = Filter(feature_table, sql_filter_expression);
+  var sql_filter_expression = "site_id LIKE '%" + season +"'";
+  filtered_table = Filter(filtered_table, sql_filter_expression);
+
+  var filtered_table_count = Count(filtered_table);
+
+  if (filtered_table_count > 0) {
+    var ordered_table =  OrderBy(filtered_table, "site_id DESC");
+    var first_record = First(ordered_table);
+    var parts = Split(first_record.site_id, "CBS");
+    var number_parts = Split(parts[1], "_");
+    site_number = Number(number_parts[0]);
+    site_number++;
+  } else {
+    site_number = 1;
+  }
+
+  return parent_site_id + "_CBS" + Text(site_number, "00") + "_" + season;
+} else {
+  return $feature.site_id
+}
