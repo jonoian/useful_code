@@ -1,28 +1,26 @@
 /*
-DIFFERENTIATE IF USER IS USING ARCGIS FIELD MAPS OR ARCGIS MAP VIEWER
-The below function works because:
-- Field maps GlobalID's are always UPPERCASE format
-- Map Viewer GlobalID's are always lowercase format
-By exploiting the difference between these formats we can make an assumption as to which app is reading the arcade code.
+This function allows the user to check the client that the user is editing a feature in so that
+different functionality can be programmed between Field Maps and Map Viewer.
 
-Prerequisites:
-- A layer within your map (or offline map area) contains at least 1 feature.
-- The layer contains a GlobalID field.
+To use this function, the feature you are editing must contain a field that stores a GlobalID value
+managed by the database and not by the user.
 */
-
-function check_app_client(layer_name, GID_field_name) {
-  var temp_lyr = FeatureSetByName($map, layer_name, [GID_field_name], false); // Pull layer.
-  var first_feat = First(temp_lyr); // Take the first feature.
-  if (IsEmpty(first_feat)) { // Check if any features exist.
-    return "Error: No features yet defined. Cannot check client."; // Return error message if no features exist.
-  } else {
-    if (first_feat[GID_field_name] == Upper(first_feat[GID_field_name])) { // Check if GID follows Field Maps format.
-      return "Field Maps"; // Return "Field Maps"
-    } else {
-      return "Map Viewer"; // Otherwise return "Map Viewer"
-    }
+function check_client(GUID_field) {
+  if (Count($layer) == 0) {
+    return "Error: No features yet defined. Cannot check client.";
   }
+  var feature_GUID = First($layer)[GUID_field];
+  if (feature_GUID == Upper(feature_GUID)) {
+    return "Field Maps";
+  }
+  return "Map Viewer";
 }
 
-// When defining your layer name, check the Arcade profile variables for the syntax to follow
-var client = check_app_client("Some layer name", "GlobalID");
+//Find if user is using Field Maps or Map Viewer to edit the feature.
+var client = check_client("GlobalID");
+
+if (client == "Field Maps") {
+  return true;
+} else {
+  return false;
+}
