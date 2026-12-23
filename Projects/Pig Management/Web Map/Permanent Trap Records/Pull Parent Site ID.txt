@@ -1,0 +1,16 @@
+// Reference the related table/layer directly from the downloaded map 
+var related_table = FeatureSetByName($map, "Permanent Trap Sites", ['site_id', 'GlobalID'], false);
+
+// Filter by the relationship key (e.g., matching parent_global_id to GlobalID)
+var parent_key = $feature.parent_global_id;
+var related_records = Filter(related_table, "GlobalID = @parent_key");
+
+// Grab the first matched record
+var first_record = First(related_records);
+
+// Return the value if a match exists, otherwise return null
+if (!IsEmpty(first_record)) {
+    return first_record.site_id;
+} else {
+    return null;
+}
