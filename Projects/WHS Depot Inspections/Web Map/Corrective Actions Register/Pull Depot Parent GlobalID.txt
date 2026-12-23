@@ -1,0 +1,54 @@
+/*
+This function checks if a corrective action intersects or is with 1000m of a depot foorprint polygon.
+If it is it returns the GlobalID of that depot footprint to act as a parent for the relationship class.
+*/
+
+/* Commenting out to overwrite the parent_global_id so that all corrective actions are assigned to the depot footprint
+if (!IsEmpty($feature.parent_global_id)) {
+  return $feature.parent_global_id;
+}
+*/
+
+var issueGeometry = Geometry($feature);
+if (issueGeometry == null) {
+  return null;
+}
+
+var inspection_areas = FeatureSetById(
+  $datastore,
+  "1",
+  ["GlobalID"],
+  true
+);
+
+//var depots = Filter(inspection_areas, "location_type = 'Room'");
+//var buildings = Filter(inspection_areas, "location_type = 'Building'");
+//var outdoor_area = Filter(inspection_areas, "location_type = 'Outdoor Area'");
+var depot_footprint = Filter(inspection_areas, "location_type = 'Depot Footprint'");
+
+
+var intersecting_area = First(Intersects(depot_footprint, issueGeometry));
+if (intersecting_area != null) {
+  return intersecting_area.GlobalID;
+}
+
+var nearby_depots = Intersects(
+  depot_footprint,
+  Buffer(issueGeometry, 1000, "meters")
+);
+var nearest_area = null;
+var nearest_distance = null;
+
+for (var depot of nearby_depots) {
+  var candidate_distance = Distance(issueGeometry, Geometry(depot));
+  if (nearest_area == null || candidate_distance < nearest_distance) {
+    nearest_area = depot;
+    nearest_distance = candidate_distance;
+  }
+}
+
+if (nearest_area != null) {
+  return nearest_area.GlobalID;
+}
+
+return null;
