@@ -1,0 +1,14 @@
+var issues = "<b>The below issues have been identified:</b><ul>";
+
+for (var fieldName of GetKeys(Dictionary($feature)["attributes"])) {
+  if ($feature[fieldName] == "Issue Identified") {
+    issues += `<li>${fieldName}</li>`;
+  }
+}
+
+if (Count(issues) > 42) {
+  issues += "</ul>";
+  return issues;
+}
+
+return "No issues identified";
